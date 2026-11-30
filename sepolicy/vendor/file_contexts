@@ -1,0 +1,3 @@
+# Camera fonts and mimoji resources
+/vendor/camera/fonts(/.*)?        u:object_r:vendor_camera_file:s0
+/vendor/camera/mimoji(/.*)?        u:object_r:vendor_camera_file:s0

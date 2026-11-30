@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This XML file declares which signature|privileged permissions should be granted to the
+MiuiCamera privileged application. The list matches the stock MIUI 13 privapp-permissions
+for com.android.camera, minus the permissions that no longer exist on Android 14
+(WRITE_MEDIA_STORAGE) and the MediaTek-only one (ACCESS_APU_SYS).
+-->
+<permissions>
+    <privapp-permissions package="com.android.camera">
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <permission name="android.permission.INTERACT_ACROSS_USERS" />
+        <permission name="android.permission.LOG_COMPAT_CHANGE" />
+        <permission name="android.permission.READ_COMPAT_CHANGE_CONFIG" />
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+        <permission name="android.permission.SYSTEM_CAMERA" />
+    </privapp-permissions>
+</permissions>
