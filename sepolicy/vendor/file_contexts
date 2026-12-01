@@ -1,3 +1,5 @@
 # Camera fonts and mimoji resources
-/vendor/camera/fonts(/.*)?        u:object_r:vendor_camera_file:s0
-/vendor/camera/mimoji(/.*)?        u:object_r:vendor_camera_file:s0
+# vendor_configs_file: readable by every domain (system/sepolicy/public/domain.te)
+# and exempt from the treble "no coredomain may touch vendor files" neverallow.
+/vendor/camera/fonts(/.*)?        u:object_r:vendor_configs_file:s0
+/vendor/camera/mimoji(/.*)?       u:object_r:vendor_configs_file:s0
