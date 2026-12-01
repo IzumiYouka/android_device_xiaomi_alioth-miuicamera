@@ -31,6 +31,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     MiuiCameraAliothOverlay
 
+# Shim for the camera JNI libraries (they link against libgui_shim_miuicamera.so,
+# see vendor/xiaomi/alioth-miuicamera/extract-files.py). It has to be installed
+# explicitly, nothing depends on it.
+PRODUCT_PACKAGES += \
+    libgui_shim_miuicamera
+
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
