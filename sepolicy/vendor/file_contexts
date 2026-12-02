@@ -3,3 +3,9 @@
 # and exempt from the treble "no coredomain may touch vendor files" neverallow.
 /vendor/camera/fonts(/.*)?        u:object_r:vendor_configs_file:s0
 /vendor/camera/mimoji(/.*)?       u:object_r:vendor_configs_file:s0
+
+# Xiaomi camera algorithm engine: loaded by MiuiCamera (platform_app) from the
+# sphal namespace and by the camera HAL. PixelOS labels it same_process_hal_file
+# (seventeen branch); without the label Enforcing denies the read and the
+# dlopen fails ("Could not load /vendor/lib64/libmialgoengine.so", cam13.txt).
+/vendor/lib(64)?/libmialgoengine\.so  u:object_r:same_process_hal_file:s0

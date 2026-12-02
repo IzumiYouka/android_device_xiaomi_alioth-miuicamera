@@ -1,0 +1,18 @@
+<!-- Xiaomi camera post-processing HAL (vendor.xiaomi.hardware.campostproc@1.0).
+     Declared in hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml
+     (optional="true": version 1.0, IMiPostProcService, instance default), but no
+     device manifest in this tree provides it, so hwservicemanager refuses
+     MiuiCamera's lookup:
+       "Cannot find entry vendor.xiaomi.hardware.campostproc@1.0::IMiPostProcService/default
+        in either framework or device VINTF manifest."
+     (cam13.txt, 2 Dec 2026) and the camera segfaults in
+     MiPostProcSessionIntf::initialize. The service itself is served by the
+     camera HAL (see sepolicy hal_camera_postproc.te); this fragment only
+     declares it so the lookup is allowed. -->
+<manifest version="1.0" type="device">
+    <hal format="hidl">
+        <name>vendor.xiaomi.hardware.campostproc</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.0::IMiPostProcService/default</fqname>
+    </hal>
+</manifest>
