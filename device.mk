@@ -31,11 +31,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     MiuiCameraAliothOverlay
 
-# Shim for the camera JNI libraries (they link against libgui_shim_miuicamera.so,
+# Shim for the camera JNI libraries (they link against libgui_shim.xiaomi.so,
 # see vendor/xiaomi/alioth-miuicamera/extract-files.py). It has to be installed
-# explicitly, nothing depends on it.
+# explicitly, nothing depends on it. The name has to end with ".xiaomi.so" or
+# the public library list below is rejected and zygote aborts at boot.
 PRODUCT_PACKAGES += \
-    libgui_shim_miuicamera
+    libgui_shim.xiaomi
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
